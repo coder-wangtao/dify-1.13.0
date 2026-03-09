@@ -1,6 +1,7 @@
 import { act, cleanup } from '@testing-library/react'
+// act:确保所有的异步操作（如状态更新）完成后再进行断言。
 import { mockAnimationsApi, mockResizeObserver } from 'jsdom-testing-mocks'
-import '@testing-library/jest-dom/vitest'
+import '@testing-library/jest-dom/vitest' // 为 Jest 提供扩展的 DOM 断言方法，例如 .toBeInTheDocument()。
 import 'vitest-canvas-mock'
 
 mockResizeObserver()
@@ -13,9 +14,15 @@ mockAnimationsApi()
 const originalConsoleError = console.error
 console.error = (...args: unknown[]) => {
   // Check all arguments for the Headless UI TransitionRootFn act warning
-  const fullMessage = args.map(arg => (typeof arg === 'string' ? arg : '')).join(' ')
-  if (fullMessage.includes('TransitionRootFn') && fullMessage.includes('not wrapped in act'))
+  const fullMessage = args
+    .map(arg => (typeof arg === 'string' ? arg : ''))
+    .join(' ')
+  if (
+    fullMessage.includes('TransitionRootFn')
+    && fullMessage.includes('not wrapped in act')
+  ) {
     return
+  }
   originalConsoleError.apply(console, args)
 }
 
@@ -28,7 +35,7 @@ if (typeof window !== 'undefined') {
 
   if (!document.getAnimations)
     document.getAnimations = () => []
-
+  // TODO:
   const ensureWritable = (target: object, prop: string) => {
     const descriptor = Object.getOwnPropertyDescriptor(target, prop)
     if (descriptor && !descriptor.writable) {
@@ -67,18 +74,40 @@ if (typeof globalThis.IntersectionObserver === 'undefined') {
     readonly root: Element | Document | null = null
     readonly rootMargin: string = ''
     readonly thresholds: ReadonlyArray<number> = []
-    constructor(_callback: IntersectionObserverCallback, _options?: IntersectionObserverInit) { /* noop */ }
-    observe() { /* noop */ }
-    unobserve() { /* noop */ }
-    disconnect() { /* noop */ }
-    takeRecords(): IntersectionObserverEntry[] { return [] }
+    constructor(
+      _callback: IntersectionObserverCallback,
+      _options?: IntersectionObserverInit,
+    ) {
+      /* noop */
+    }
+
+    observe() {
+      /* noop */
+    }
+
+    unobserve() {
+      /* noop */
+    }
+
+    disconnect() {
+      /* noop */
+    }
+
+    takeRecords(): IntersectionObserverEntry[] {
+      return []
+    }
   }
 }
 
 // Mock Element.scrollIntoView for tests (not available in happy-dom/jsdom)
-if (typeof Element !== 'undefined' && !Element.prototype.scrollIntoView)
-  Element.prototype.scrollIntoView = function () { /* noop */ }
+if (typeof Element !== 'undefined' && !Element.prototype.scrollIntoView) {
+  Element.prototype.scrollIntoView = function () {
+    /* noop */
+  }
+}
 
+// 保所有的异步任务（如 React 状态更新）在清理之前完成
+// 每个测试结束后
 afterEach(async () => {
   // Wrap cleanup in act() to flush pending React scheduler work
   // This prevents "window is not defined" errors from React 19's scheduler
@@ -105,7 +134,8 @@ vi.mock('zustand')
 
 // mock react-i18next
 vi.mock('react-i18next', async () => {
-  const actual = await vi.importActual<typeof import('react-i18next')>('react-i18next')
+  const actual
+    = await vi.importActual<typeof import('react-i18next')>('react-i18next')
   const { createReactI18nextMock } = await import('./test/i18n-mock')
   return {
     ...actual,
@@ -142,12 +172,15 @@ const createMockLocalStorage = () => {
     clear: vi.fn(() => {
       Object.keys(storage).forEach(key => delete storage[key])
     }),
-    get storage() { return { ...storage } },
+    get storage() {
+      return { ...storage }
+    },
   }
 }
 
 let mockLocalStorage: ReturnType<typeof createMockLocalStorage>
 
+// 每个测试开始前
 beforeEach(() => {
   vi.clearAllMocks()
   mockLocalStorage = createMockLocalStorage()

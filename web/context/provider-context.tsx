@@ -112,6 +112,7 @@ export const useProviderContextSelector = <T,>(selector: (state: ProviderContext
 type ProviderContextProviderProps = {
   children: React.ReactNode
 }
+
 export const ProviderContextProvider = ({
   children,
 }: ProviderContextProviderProps) => {
@@ -188,6 +189,7 @@ export const ProviderContextProvider = ({
       setEnableReplaceWebAppLogo(false)
     }
   }
+
   useEffect(() => {
     fetchPlan()
   }, [])

@@ -107,6 +107,7 @@ const AppNav = () => {
         text={t('menus.apps', { ns: 'common' })}
         activeSegment={['apps', 'app']}
         link="/apps"
+        // 当前选中/激活的导航项对象
         curNav={appDetail}
         navigationItems={navItems}
         createText={t('menus.newApp', { ns: 'common' })}

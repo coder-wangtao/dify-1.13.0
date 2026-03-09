@@ -26,10 +26,16 @@ export const AppInitializer = ({
   // Tokens are now stored in cookies, no need to check localStorage
   const pathname = usePathname()
   const [init, setInit] = useState(false)
+
   const [oauthNewUser, setOauthNewUser] = useQueryState(
     'oauth_new_user',
     parseAsBoolean.withOptions({ history: 'replace' }),
   )
+
+  // 假设 URL 当前是：/signup
+  // setOauthNewUser(true)
+  // history: 'replace' → URL 变成 /signup?oauth_new_user=true，但浏览器历史栈不增加
+  // history: 'push' → URL 变成 /signup?oauth_new_user=true，浏览器历史栈增加一条，点击“返回”会回到 /signup
 
   const isSetupFinished = useCallback(async () => {
     try {

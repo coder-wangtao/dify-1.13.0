@@ -3,14 +3,19 @@ import viteConfig from './vite.config'
 
 const isCI = !!process.env.CI
 
-export default mergeConfig(viteConfig, defineConfig({
-  test: {
-    environment: 'jsdom',
-    globals: true,
-    setupFiles: ['./vitest.setup.ts'],
-    coverage: {
-      provider: 'v8',
-      reporter: isCI ? ['json', 'json-summary'] : ['text', 'json', 'json-summary'],
+export default mergeConfig(
+  viteConfig,
+  defineConfig({
+    test: {
+      environment: 'jsdom', // 模拟浏览器环境
+      globals: true,
+      setupFiles: ['./vitest.setup.ts'],
+      coverage: {
+        provider: 'v8',
+        reporter: isCI
+          ? ['json', 'json-summary']
+          : ['text', 'json', 'json-summary'],
+      },
     },
-  },
-}))
+  }),
+)

@@ -24,6 +24,7 @@ export type FetchOptionType = Omit<RequestInit, 'body'> & {
 }
 
 const afterResponse204: AfterResponseHook = async (_request, _options, response) => {
+  // 处理204 no content
   if (response.status === 204) {
     return new Response(JSON.stringify({ result: 'success' }), {
       status: 200,
@@ -41,6 +42,7 @@ export type ResponseError = {
 const afterResponseErrorCode = (otherOptions: IOtherOptions): AfterResponseHook => {
   return async (_request, _options, response) => {
     const clonedResponse = response.clone()
+    // 非 2xx、3xx 状态码
     if (!/^([23])\d{2}$/.test(String(clonedResponse.status))) {
       const bodyJson = clonedResponse.json() as Promise<ResponseError>
       switch (clonedResponse.status) {
@@ -97,6 +99,7 @@ const resolveShareCode = () => {
 }
 
 const beforeRequestPublicWithCode = (request: Request) => {
+  // 请求之前添加权限..
   const accessToken = getWebAppAccessToken()
   if (accessToken)
     request.headers.set('Authorization', `Bearer ${accessToken}`)
@@ -176,6 +179,7 @@ async function base<T>(url: string, options: FetchOptionType = {}, otherOptions:
   }
 
   const fetchPathname = base + (url.startsWith('/') ? url : `/${url}`)
+
   if (!isMarketplaceAPI)
     headers.set(CSRF_HEADER_NAME, Cookies.get(CSRF_COOKIE_NAME()) || '')
 
@@ -211,7 +215,7 @@ async function base<T>(url: string, options: FetchOptionType = {}, otherOptions:
       ? 'omit'
       : (options.credentials || 'include'),
     retry: {
-      methods: [],
+      methods: [], // 默认会自动重试 GET/POST 等请求 这里配置为空数组 → 不自动重试任何方法
     },
     ...(bodyStringify && !fetchCompat ? { json: body } : { body: body as BodyInit }),
     searchParams: !fetchCompat ? params : undefined,
@@ -229,7 +233,9 @@ async function base<T>(url: string, options: FetchOptionType = {}, otherOptions:
 
   if (needAllResponseContent || fetchCompat)
     return res as T
+
   const contentType = res.headers.get('content-type')
+
   if (
     contentType
     && [ContentType.download, ContentType.audio, ContentType.downloadZip].includes(contentType)
@@ -259,8 +265,8 @@ export function postWithKeepalive(url: string, body: Record<string, unknown>): v
 
   globalThis.fetch(url, {
     method: 'POST',
-    keepalive: true,
-    credentials: 'include',
+    keepalive: true, // 页面卸载时仍继续发送请求，不会被浏览器中断
+    credentials: 'include', // 带上 cookies
     headers,
     body: JSON.stringify(body),
   }).catch(() => {})

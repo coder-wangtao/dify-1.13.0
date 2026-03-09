@@ -9,9 +9,10 @@ import { cssAsPlugin } from './tailwind-css-plugin.ts'
 import tailwindThemeVarDefine from './themes/tailwind-theme-var-define.ts'
 import typography from './typography.js'
 
-const _dirname = typeof __dirname !== 'undefined'
-  ? __dirname
-  : path.dirname(fileURLToPath(import.meta.url))
+const _dirname
+  = typeof __dirname !== 'undefined'
+    ? __dirname
+    : path.dirname(fileURLToPath(import.meta.url))
 
 const config = {
   theme: {
@@ -51,7 +52,6 @@ const config = {
           50: '#F3FAF7',
           100: '#DEF7EC',
           800: '#03543F',
-
         },
         yellow: {
           100: '#FDF6B2',
@@ -84,17 +84,23 @@ const config = {
       boxShadow: {
         'xs': '0px 1px 2px 0px rgba(16, 24, 40, 0.05)',
         'sm': '0px 1px 2px 0px rgba(16, 24, 40, 0.06), 0px 1px 3px 0px rgba(16, 24, 40, 0.10)',
-        'sm-no-bottom': '0px -1px 2px 0px rgba(16, 24, 40, 0.06), 0px -1px 3px 0px rgba(16, 24, 40, 0.10)',
+        'sm-no-bottom':
+          '0px -1px 2px 0px rgba(16, 24, 40, 0.06), 0px -1px 3px 0px rgba(16, 24, 40, 0.10)',
         'md': '0px 2px 4px -2px rgba(16, 24, 40, 0.06), 0px 4px 8px -2px rgba(16, 24, 40, 0.10)',
         'lg': '0px 4px 6px -2px rgba(16, 24, 40, 0.03), 0px 12px 16px -4px rgba(16, 24, 40, 0.08)',
         'xl': '0px 8px 8px -4px rgba(16, 24, 40, 0.03), 0px 20px 24px -4px rgba(16, 24, 40, 0.08)',
         '2xl': '0px 24px 48px -12px rgba(16, 24, 40, 0.18)',
         '3xl': '0px 32px 64px -12px rgba(16, 24, 40, 0.14)',
-        'status-indicator-green-shadow': '0px 2px 6px 0px var(--color-components-badge-status-light-success-halo), 0px 0px 0px 1px var(--color-components-badge-status-light-border-outer)',
-        'status-indicator-warning-shadow': '0px 2px 6px 0px var(--color-components-badge-status-light-warning-halo), 0px 0px 0px 1px var(--color-components-badge-status-light-border-outer)',
-        'status-indicator-red-shadow': '0px 2px 6px 0px var(--color-components-badge-status-light-error-halo), 0px 0px 0px 1px var(--color-components-badge-status-light-border-outer)',
-        'status-indicator-blue-shadow': '0px 2px 6px 0px var(--color-components-badge-status-light-normal-halo), 0px 0px 0px 1px var(--color-components-badge-status-light-border-outer)',
-        'status-indicator-gray-shadow': '0px 1px 2px 0px var(--color-components-badge-status-light-disabled-halo), 0px 0px 0px 1px var(--color-components-badge-status-light-border-outer)',
+        'status-indicator-green-shadow':
+          '0px 2px 6px 0px var(--color-components-badge-status-light-success-halo), 0px 0px 0px 1px var(--color-components-badge-status-light-border-outer)',
+        'status-indicator-warning-shadow':
+          '0px 2px 6px 0px var(--color-components-badge-status-light-warning-halo), 0px 0px 0px 1px var(--color-components-badge-status-light-border-outer)',
+        'status-indicator-red-shadow':
+          '0px 2px 6px 0px var(--color-components-badge-status-light-error-halo), 0px 0px 0px 1px var(--color-components-badge-status-light-border-outer)',
+        'status-indicator-blue-shadow':
+          '0px 2px 6px 0px var(--color-components-badge-status-light-normal-halo), 0px 0px 0px 1px var(--color-components-badge-status-light-border-outer)',
+        'status-indicator-gray-shadow':
+          '0px 1px 2px 0px var(--color-components-badge-status-light-disabled-halo), 0px 0px 0px 1px var(--color-components-badge-status-light-border-outer)',
       },
       opacity: {
         2: '0.02',
@@ -107,7 +113,8 @@ const config = {
         '2xs': '0.625rem',
       },
       backgroundColor: {
-        'background-gradient-bg-fill-chat-bubble-bg-3': 'var(--color-background-gradient-bg-fill-chat-bubble-bg-3)',
+        'background-gradient-bg-fill-chat-bubble-bg-3':
+          'var(--color-background-gradient-bg-fill-chat-bubble-bg-3)',
       },
       backgroundImage: {
         'chatbot-bg': 'var(--color-chatbot-bg)',
@@ -117,7 +124,8 @@ const config = {
         'workflow-process-paused-bg': 'var(--color-workflow-process-paused-bg)',
         'workflow-run-failed-bg': 'var(--color-workflow-run-failed-bg)',
         'workflow-batch-failed-bg': 'var(--color-workflow-batch-failed-bg)',
-        'mask-top2bottom-gray-50-to-transparent': 'var(--mask-top2bottom-gray-50-to-transparent)',
+        'mask-top2bottom-gray-50-to-transparent':
+          'var(--mask-top2bottom-gray-50-to-transparent)',
         'marketplace-divider-bg': 'var(--color-marketplace-divider-bg)',
         'marketplace-plugin-empty': 'var(--color-marketplace-plugin-empty)',
         'toast-success-bg': 'var(--color-toast-success-bg)',
@@ -126,32 +134,49 @@ const config = {
         'toast-info-bg': 'var(--color-toast-info-bg)',
         'app-detail-bg': 'var(--color-app-detail-bg)',
         'app-detail-overlay-bg': 'var(--color-app-detail-overlay-bg)',
-        'dataset-chunk-process-success-bg': 'var(--color-dataset-chunk-process-success-bg)',
-        'dataset-chunk-process-error-bg': 'var(--color-dataset-chunk-process-error-bg)',
-        'dataset-chunk-detail-card-hover-bg': 'var(--color-dataset-chunk-detail-card-hover-bg)',
-        'dataset-child-chunk-expand-btn-bg': 'var(--color-dataset-child-chunk-expand-btn-bg)',
-        'dataset-option-card-blue-gradient': 'var(--color-dataset-option-card-blue-gradient)',
-        'dataset-option-card-purple-gradient': 'var(--color-dataset-option-card-purple-gradient)',
-        'dataset-option-card-orange-gradient': 'var(--color-dataset-option-card-orange-gradient)',
+        'dataset-chunk-process-success-bg':
+          'var(--color-dataset-chunk-process-success-bg)',
+        'dataset-chunk-process-error-bg':
+          'var(--color-dataset-chunk-process-error-bg)',
+        'dataset-chunk-detail-card-hover-bg':
+          'var(--color-dataset-chunk-detail-card-hover-bg)',
+        'dataset-child-chunk-expand-btn-bg':
+          'var(--color-dataset-child-chunk-expand-btn-bg)',
+        'dataset-option-card-blue-gradient':
+          'var(--color-dataset-option-card-blue-gradient)',
+        'dataset-option-card-purple-gradient':
+          'var(--color-dataset-option-card-purple-gradient)',
+        'dataset-option-card-orange-gradient':
+          'var(--color-dataset-option-card-orange-gradient)',
         'dataset-chunk-list-mask-bg': 'var(--color-dataset-chunk-list-mask-bg)',
         'line-divider-bg': 'var(--color-line-divider-bg)',
         'dataset-warning-message-bg': 'var(--color-dataset-warning-message-bg)',
-        'price-premium-badge-background': 'var(--color-premium-badge-background)',
-        'premium-yearly-tip-text-background': 'var(--color-premium-yearly-tip-text-background)',
+        'price-premium-badge-background':
+          'var(--color-premium-badge-background)',
+        'premium-yearly-tip-text-background':
+          'var(--color-premium-yearly-tip-text-background)',
         'price-premium-text-background': 'var(--color-premium-text-background)',
-        'price-enterprise-background': 'var(--color-price-enterprise-background)',
+        'price-enterprise-background':
+          'var(--color-price-enterprise-background)',
         'grid-mask-background': 'var(--color-grid-mask-background)',
         'node-data-source-bg': 'var(--color-node-data-source-bg)',
         'tag-selector-mask-bg': 'var(--color-tag-selector-mask-bg)',
         'tag-selector-mask-hover-bg': 'var(--color-tag-selector-mask-hover-bg)',
-        'pipeline-template-card-hover-bg': 'var(--color-pipeline-template-card-hover-bg)',
-        'pipeline-add-documents-title-bg': 'var(--color-pipeline-add-documents-title-bg)',
+        'pipeline-template-card-hover-bg':
+          'var(--color-pipeline-template-card-hover-bg)',
+        'pipeline-add-documents-title-bg':
+          'var(--color-pipeline-add-documents-title-bg)',
         'billing-plan-title-bg': 'var(--color-billing-plan-title-bg)',
-        'billing-plan-card-premium-bg': 'var(--color-billing-plan-card-premium-bg)',
-        'billing-plan-card-enterprise-bg': 'var(--color-billing-plan-card-enterprise-bg)',
-        'knowledge-pipeline-creation-footer-bg': 'var(--color-knowledge-pipeline-creation-footer-bg)',
-        'progress-bar-indeterminate-stripe': 'var(--color-progress-bar-indeterminate-stripe)',
-        'chat-answer-human-input-form-divider-bg': 'var(--color-chat-answer-human-input-form-divider-bg)',
+        'billing-plan-card-premium-bg':
+          'var(--color-billing-plan-card-premium-bg)',
+        'billing-plan-card-enterprise-bg':
+          'var(--color-billing-plan-card-enterprise-bg)',
+        'knowledge-pipeline-creation-footer-bg':
+          'var(--color-knowledge-pipeline-creation-footer-bg)',
+        'progress-bar-indeterminate-stripe':
+          'var(--color-progress-bar-indeterminate-stripe)',
+        'chat-answer-human-input-form-divider-bg':
+          'var(--color-chat-answer-human-input-form-divider-bg)',
       },
       animation: {
         'spin-slow': 'spin 2s linear infinite',
@@ -164,12 +189,18 @@ const config = {
       collections: {
         ...getIconCollections(['heroicons', 'ri']),
         ...importSvgCollections({
-          source: path.resolve(_dirname, 'app/components/base/icons/assets/public'),
+          source: path.resolve(
+            _dirname,
+            'app/components/base/icons/assets/public',
+          ),
           prefix: 'custom-public',
           ignoreImportErrors: true,
         }),
         ...importSvgCollections({
-          source: path.resolve(_dirname, 'app/components/base/icons/assets/vender'),
+          source: path.resolve(
+            _dirname,
+            'app/components/base/icons/assets/vender',
+          ),
           prefix: 'custom-vender',
           ignoreImportErrors: true,
         }),
@@ -190,6 +221,7 @@ const config = {
     ]),
   ],
   // https://github.com/tailwindlabs/tailwindcss/discussions/5969
+  // 禁用 Tailwind 的 基础 CSS reset
   corePlugins: {
     preflight: false,
   },

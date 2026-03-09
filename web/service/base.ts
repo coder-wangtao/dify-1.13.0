@@ -132,6 +132,7 @@ export type IOtherOptions = {
   onDataSourceNodeError?: IOnDataSourceNodeError
 }
 
+// 跳转工具
 function jumpTo(url: string) {
   if (!url)
     return
@@ -141,6 +142,7 @@ function jumpTo(url: string) {
   globalThis.location.href = url
 }
 
+// \uXXXX 形式的 Unicode 编码“翻译”成真实字符。
 function unicodeToChar(text: string) {
   if (!text)
     return ''
@@ -151,6 +153,7 @@ function unicodeToChar(text: string) {
 }
 
 const WBB_APP_LOGIN_PATH = '/webapp-signin'
+
 function requiredWebSSOLogin(message?: string, code?: number) {
   const params = new URLSearchParams()
   // prevent redirect loop
@@ -403,7 +406,7 @@ type UploadResponse = {
   id: string
   [key: string]: unknown
 }
-
+// xhr upload 封装
 export const upload = async (options: UploadOptions, isPublicAPI?: boolean, url?: string, searchParams?: string): Promise<UploadResponse> => {
   const urlPrefix = isPublicAPI ? PUBLIC_API_PREFIX : API_PREFIX
   const shareCode = globalThis.location.pathname.split('/').slice(-1)[0]
@@ -431,8 +434,10 @@ export const upload = async (options: UploadOptions, isPublicAPI?: boolean, url?
     xhr.withCredentials = true
     xhr.responseType = 'json'
     xhr.onreadystatechange = function () {
+      // 请求完成
       if (xhr.readyState === 4) {
         if (xhr.status === 201)
+          // 上传成功
           resolve(xhr.response)
         else
           reject(xhr)
@@ -786,6 +791,7 @@ export const request = async<T>(url: string, options = {}, otherOptions?: IOther
         requiredWebSSOLogin()
         return Promise.reject(err)
       }
+
       if (code === 'init_validate_failed' && IS_CE_EDITION && !silent) {
         Toast.notify({ type: 'error', message, duration: 4000 })
         return Promise.reject(err)
@@ -803,6 +809,7 @@ export const request = async<T>(url: string, options = {}, otherOptions?: IOther
       const [refreshErr] = await asyncRunSafe(refreshAccessTokenOrReLogin(TIME_OUT))
       if (refreshErr === null)
         return baseFetch<T>(url, options, otherOptionsForBaseFetch)
+
       if (location.pathname !== `${basePath}/signin` || !IS_CE_EDITION) {
         jumpTo(loginUrl)
         return Promise.reject(err)
@@ -811,6 +818,7 @@ export const request = async<T>(url: string, options = {}, otherOptions?: IOther
         Toast.notify({ type: 'error', message })
         return Promise.reject(err)
       }
+
       jumpTo(loginUrl)
       return Promise.reject(err)
     }

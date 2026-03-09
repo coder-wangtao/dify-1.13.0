@@ -1,9 +1,13 @@
+// 跨标签页安全刷新 Access Token 的逻辑
+// 保证同一时间只有一个请求去刷新 token，
+// 并且其他标签页会等待，避免重复刷新或无限循环。
 import { API_PREFIX } from '@/config'
 import { fetchWithRetry } from '@/utils'
 
 const LOCAL_STORAGE_KEY = 'is_other_tab_refreshing'
 
 let isRefreshing = false
+// 如果其他标签页或当前标签页正在刷新 token，等待完成再继续
 function waitUntilTokenRefreshed() {
   return new Promise<void>((resolve) => {
     function _check() {
@@ -71,6 +75,7 @@ async function getNewAccessToken(timeout: number): Promise<void> {
   }
 }
 
+// 释放刷新锁
 function releaseRefreshLock() {
   // Always clear the refresh lock to avoid cross-tab deadlocks.
   // This is safe to call multiple times and from tabs that were only waiting.

@@ -19,7 +19,6 @@ const ExploreNav = ({
   const { t } = useTranslation()
   const selectedSegment = useSelectedLayoutSegment()
   const activated = selectedSegment === 'explore'
-
   return (
     <Link
       href="/explore/apps"
