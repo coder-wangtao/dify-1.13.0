@@ -24,8 +24,9 @@ const setupStatusQueryKey = ['setupStatus'] as const
 async function fetchSystemFeatures() {
   const data = await consoleClient.systemFeatures()
   const { setSystemFeatures } = useGlobalPublicStore.getState()
-  setSystemFeatures({ ...defaultSystemFeatures, ...data })
-  return data
+  const configs = { ...defaultSystemFeatures, ...data, branding: defaultSystemFeatures.branding }
+  setSystemFeatures(configs)
+  return configs
 }
 
 export function useSystemFeaturesQuery() {

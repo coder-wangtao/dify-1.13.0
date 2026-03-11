@@ -51,7 +51,7 @@ const Header = () => {
           ? (
               <img
                 src={systemFeatures.branding.workspace_logo}
-                className="block h-[22px] w-auto object-contain"
+                className="block h-[50px] w-auto object-contain"
                 alt="logo"
               />
             )

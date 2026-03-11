@@ -113,7 +113,11 @@ export const useAppFullList = () => {
 export const useInvalidateAppFullList = () => {
   return useInvalid(useAppFullListKey)
 }
-
+// 用户滚动加载应用列表时：
+// 第 1 页加载完成 → 显示第一页。
+// 滚动触发第 2 页加载 → 列表仍显示第 1 页（占位），直到第 2 页数据回来。
+// 数据加载完成 → 列表更新为第 1 + 第 2 页。
+// 如果 has_more 为 false → 停止加载更多。
 export const useInfiniteAppList = (params: AppListParams, options?: { enabled?: boolean }) => {
   const normalizedParams = normalizeAppListParams(params)
   return useInfiniteQuery<AppListResponse>({
@@ -121,7 +125,7 @@ export const useInfiniteAppList = (params: AppListParams, options?: { enabled?: 
     queryFn: ({ pageParam = normalizedParams.page }) => get<AppListResponse>('/apps', { params: { ...normalizedParams, page: pageParam } }),
     getNextPageParam: lastPage => lastPage.has_more ? lastPage.page + 1 : undefined,
     initialPageParam: normalizedParams.page,
-    placeholderData: keepPreviousData,
+    placeholderData: keepPreviousData, // 上一页的数据暂时占位显示，直到新页数据回来
     ...options,
   })
 }

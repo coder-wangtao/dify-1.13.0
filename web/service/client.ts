@@ -2,6 +2,7 @@ import type { ContractRouterClient } from '@orpc/contract'
 import type { JsonifiedClient } from '@orpc/openapi-client'
 import { createORPCClient, onError } from '@orpc/client'
 import { OpenAPILink } from '@orpc/openapi-client/fetch'
+// OpenAPILink:把前端 Contract 方法调用，转化为实际的 HTTP 请求。
 import { createTanstackQueryUtils } from '@orpc/tanstack-query'
 import {
   API_PREFIX,
@@ -61,6 +62,7 @@ const marketplaceLink = new OpenAPILink(marketplaceRouterContract, {
   ],
 })
 
+// Marketplace API Client
 export const marketplaceClient: JsonifiedClient<ContractRouterClient<typeof marketplaceRouterContract>> = createORPCClient(marketplaceLink)
 export const marketplaceQuery = createTanstackQueryUtils(marketplaceClient, { path: ['marketplace'] })
 
@@ -84,4 +86,5 @@ const consoleLink = new OpenAPILink(consoleRouterContract, {
 })
 
 export const consoleClient: JsonifiedClient<ContractRouterClient<typeof consoleRouterContract>> = createORPCClient(consoleLink)
+
 export const consoleQuery = createTanstackQueryUtils(consoleClient, { path: ['console'] })

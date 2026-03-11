@@ -1,4 +1,6 @@
 import type { ModelProviderQuotaGetPaid } from './model-provider'
+import DaMaoIco from '@/assets/damao-ico.ico'
+import DaMaoLogo from '@/assets/damao-logo.png'
 
 export enum SSOProtocol {
   SAML = 'saml',
@@ -89,11 +91,11 @@ export const defaultSystemFeatures: SystemFeatures = {
     expired_at: '',
   },
   branding: {
-    enabled: false,
-    login_page_logo: '',
-    workspace_logo: '',
-    favicon: '',
-    application_title: 'test title',
+    enabled: true,
+    login_page_logo: DaMaoLogo.src,
+    workspace_logo: DaMaoLogo.src,
+    favicon: DaMaoIco.src,
+    application_title: '智能体平台',
   },
   webapp_auth: {
     enabled: false,

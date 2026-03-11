@@ -156,10 +156,12 @@ const List: FC<Props> = ({
         observer.disconnect()
       return
     }
-
+    // containerRef.current: 滚动列表容器
+    // anchorRef.current: 页面底部锚点
     if (anchorRef.current && containerRef.current) {
       // Calculate dynamic rootMargin: clamps to 100-200px range, using 20% of container height as the base value for better responsiveness
-      const containerHeight = containerRef.current.clientHeight
+      const containerHeight = containerRef.current.clientHeight // 容器高度
+      // 容器高度的 20%,但限制在：100px <= margin <= 200px
       const dynamicMargin = Math.max(100, Math.min(containerHeight * 0.2, 200)) // Clamps to 100-200px range, using 20% of container height as the base value
 
       observer = new IntersectionObserver((entries) => {
@@ -172,12 +174,14 @@ const List: FC<Props> = ({
       })
       observer.observe(anchorRef.current)
     }
+
     return () => observer?.disconnect()
   }, [isLoading, isFetchingNextPage, fetchNextPage, error, hasNextPage, isCurrentWorkspaceDatasetOperator])
 
   const { run: handleSearch } = useDebounceFn(() => {
     setSearchKeywords(keywords)
   }, { wait: 500 })
+
   const handleKeywordsChange = (value: string) => {
     setKeywords(value)
     handleSearch()
@@ -186,6 +190,7 @@ const List: FC<Props> = ({
   const { run: handleTagsUpdate } = useDebounceFn(() => {
     setTagIDs(tagFilterValue)
   }, { wait: 500 })
+
   const handleTagsChange = (value: string[]) => {
     setTagFilterValue(value)
     handleTagsUpdate()
@@ -234,6 +239,7 @@ const List: FC<Props> = ({
             />
           </div>
         </div>
+
         <div className={cn(
           'relative grid grow grid-cols-1 content-start gap-4 px-12 pt-2 sm:grid-cols-1 md:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-5 2k:grid-cols-6',
           !hasAnyApp && 'overflow-hidden',
@@ -248,6 +254,7 @@ const List: FC<Props> = ({
               className={cn(!hasAnyApp && 'z-10')}
             />
           )}
+
           {(() => {
             if (showSkeleton)
               return <AppCardSkeleton count={6} />

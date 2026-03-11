@@ -51,11 +51,13 @@ const AppDetailLayout: FC<IAppDetailLayoutProps> = (props) => {
   const media = useBreakpoints()
   const isMobile = media === MediaType.mobile
   const { isCurrentWorkspaceEditor, isLoadingCurrentWorkspace, currentWorkspace } = useAppContext()
+
   const { appDetail, setAppDetail, setAppSidebarExpand } = useStore(useShallow(state => ({
     appDetail: state.appDetail,
     setAppDetail: state.setAppDetail,
     setAppSidebarExpand: state.setAppSidebarExpand,
   })))
+
   const showTagManagementModal = useTagStore(s => s.showTagManagementModal)
   const [isLoadingAppDetail, setIsLoadingAppDetail] = useState(false)
   const [appDetailRes, setAppDetailRes] = useState<App | null>(null)
@@ -171,9 +173,11 @@ const AppDetailLayout: FC<IAppDetailLayoutProps> = (props) => {
           navigation={navigation}
         />
       )}
+
       <div className="grow overflow-hidden bg-components-panel-bg">
         {children}
       </div>
+
       {showTagManagementModal && (
         <TagManagementModal type="app" show={showTagManagementModal} />
       )}

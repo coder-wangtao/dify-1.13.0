@@ -28,7 +28,7 @@ const Header = () => {
         ? (
             <img
               src={systemFeatures.branding.login_page_logo}
-              className="block h-7 w-auto object-contain"
+              className="block h-12 w-auto object-contain"
               alt="logo"
             />
           )

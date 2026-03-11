@@ -12,8 +12,11 @@ const normalizeKeywords = (value: string | null) => value || undefined
 function useAppsQueryState() {
   const [urlQuery, setUrlQuery] = useQueryStates(
     {
+      // ?tagIDs=1;2;3 → tagIDs=['1','2','3']
       tagIDs: parseAsArrayOf(parseAsString, ';'),
+      // ?keywords=react → keywords='react'
       keywords: parseAsString,
+      // ?isCreatedByMe=false → isCreatedByMe=false
       isCreatedByMe: parseAsBoolean,
     },
     {

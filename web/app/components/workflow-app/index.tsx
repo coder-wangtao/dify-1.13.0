@@ -1,3 +1,4 @@
+// TODO:tomorrow
 'use client'
 
 import type { Features as FeaturesData } from '@/app/components/base/features/types'
@@ -85,9 +86,9 @@ const WorkflowAppWithAdditionalContext = () => {
   const nodesData = useMemo(() => {
     if (data)
       return initialNodes(data.graph.nodes, data.graph.edges)
-
     return []
   }, [data])
+
   const edgesData = useMemo(() => {
     if (data)
       return initialEdges(data.graph.edges, data.graph.nodes)
@@ -168,6 +169,7 @@ const WorkflowAppWithAdditionalContext = () => {
   }
 
   const features = data.features || {}
+
   const initialFeatures: FeaturesData = {
     file: {
       image: {
